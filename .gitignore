@@ -1,0 +1,80 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# Machine Learning
+checkpoints/
+*.pth
+*.pt
+*.bin
+*.safetensors
+wandb/
+logs/
+runs/
+*.log
+
+# Data
+data/*.jsonl
+data/*.json
+data/*.csv
+data/*.parquet
+*.xls
+*.xlsx
+!Inmuebles.xls
+
+# Models (large files)
+models/
+*.gguf
+*.ggml
+
+# Tensorboard
+events.out.tfevents.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+*.key
+*.pem
+credentials.json
+
+# Cache
+.cache/
+*.cache

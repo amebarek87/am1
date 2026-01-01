@@ -1,0 +1,50 @@
+# Training Configuration for Qwen3 Function Calling Fine-tuning
+
+# Model Configuration
+model:
+  name_or_path: "Qwen/Qwen2.5-7B-Instruct"  # Can also use Qwen/Qwen2.5-3B-Instruct for smaller model
+  use_4bit: true                              # Use 4-bit quantization (QLoRA)
+  use_lora: true                              # Use LoRA for efficient fine-tuning
+  lora_r: 64                                  # LoRA rank
+  lora_alpha: 16                              # LoRA alpha
+  lora_dropout: 0.1                           # LoRA dropout
+
+# Data Configuration
+data:
+  train_data_path: "data/train_function_calling.jsonl"
+  val_data_path: "data/val_function_calling.jsonl"
+  max_seq_length: 2048                        # Maximum sequence length
+
+# Training Configuration
+training:
+  output_dir: "./checkpoints/qwen3-function-calling"
+  num_train_epochs: 3                         # Number of training epochs
+  per_device_train_batch_size: 4              # Batch size per GPU for training
+  per_device_eval_batch_size: 4               # Batch size per GPU for evaluation
+  gradient_accumulation_steps: 4              # Gradient accumulation steps
+  learning_rate: 2.0e-4                       # Learning rate
+  weight_decay: 0.01                          # Weight decay
+  warmup_ratio: 0.03                          # Warmup ratio
+  lr_scheduler_type: "cosine"                 # Learning rate scheduler
+  logging_steps: 10                           # Log every N steps
+  save_steps: 100                             # Save checkpoint every N steps
+  eval_steps: 100                             # Evaluate every N steps
+  evaluation_strategy: "steps"                # Evaluation strategy
+  save_total_limit: 3                         # Keep only N checkpoints
+  fp16: false                                 # Use FP16 (set to false if using bf16)
+  bf16: true                                  # Use BF16 (recommended for modern GPUs)
+  gradient_checkpointing: true                # Enable gradient checkpointing
+  optim: "paged_adamw_32bit"                  # Optimizer (works well with QLoRA)
+  report_to: "tensorboard"                    # Reporting tool
+  seed: 42                                    # Random seed
+
+# Hardware Requirements
+# - Minimum: 1x GPU with 24GB VRAM (RTX 3090/4090, A5000, etc.)
+# - Recommended: 1x A100 40GB or better
+# - With 4-bit quantization, the 7B model needs ~12-16GB VRAM
+# - Without quantization, you'll need 40GB+ VRAM
+
+# Notes:
+# - Adjust batch_size and gradient_accumulation_steps based on your GPU memory
+# - Effective batch size = per_device_train_batch_size * gradient_accumulation_steps * num_gpus
+# - For multi-GPU training, use: torchrun --nproc_per_node=N train_qwen3_function_calling.py
